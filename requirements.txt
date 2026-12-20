@@ -1,6 +1,13 @@
-# Laptop development + notebook. The cluster uses the Spark it installs in /opt/spark.
-pyspark==3.5.3
-pandas>=2.0
-numpy>=1.24
-matplotlib>=3.7
-jupyter
+# BD05 — PySpark local-mode weather/climate analytics (Python 3.12/3.13)
+# Prefer offline install when WinError 10013 blocks PyPI:
+#   pip install --no-index --find-links=C:\temp\wheels -r requirements.txt
+pyspark==4.3.0
+py4j>=0.10.9,<0.11
+pandas>=2.1,<3.2
+numpy>=1.26,<3.0
+pyarrow>=14.0,<27.0
+duckdb>=0.10,<2.1
+matplotlib>=3.8,<4.0
+PyYAML>=6.0,<7.0
+pytest>=7.4,<10.0
+requests>=2.31,<3.0

@@ -1,0 +1,125 @@
+# BD05 — Large-Scale Weather and Climate Data Processing
+# Default = PySpark local[n] (tests / solo runs). The 3-node lab cluster is
+# switched on with environment variables only (see scripts/cluster/driver_env.sh):
+#   BD05_ALLOW_CLUSTER=1  BD05_SPARK_MASTER=spark://HOST_A:7077
+#   BD05_DRIVER_HOST=HOST_A  BD05_LAKE_URI=hdfs://HOST_A:9000/bd05
+# "~" is expanded on every OS. All three nodes use the same Linux user
+# (Codespaces: vscode), so these resolve to identical absolute paths.
+
+project_id: BD05
+
+# Multi-year GHCN-Daily by_year extracts
+years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+
+# Teaching subset of US GHCN station IDs (25 stations, diverse climates)
+stations:
+  - USW00094847  # Detroit Metro AP
+  - USW00014853  # Detroit Willow Run AP
+  - USW00014839  # Milwaukee Mitchell AP
+  - USW00014739  # Boston
+  - USW00023174  # Los Angeles Intl AP
+  - USW00012839  # Miami Intl AP
+  - USW00024233  # Seattle Tacoma AP
+  - USW00013904  # Austin Bergstrom Intl AP
+  - USW00013722  # Raleigh AP
+  - USW00024033  # Billings Intl AP
+  - USW00012960  # Houston Intercontinental AP
+  - USW00013874  # Atlanta Hartsfield-Jackson Intl
+  - USW00014922  # Minneapolis-St Paul Intl AP
+  - USW00093037  # Colorado Springs Muni AP
+  - USW00021504  # Hilo Intl AP
+  - USW00013881  # Charlotte Douglas AP
+  - USW00023050  # Albuquerque Intl AP
+  - USW00024131  # Boise Air Terminal
+  - USW00003928  # Wichita
+  - USW00014735  # Albany Intl AP
+  - USW00093805  # Tallahassee
+  - USW00003145  # Yuma MCAS
+  - USW00014926  # St Cloud Rgnl AP
+  - USW00013897  # Nashville Intl AP
+  - USW00003728  # McClellanville 7 NE
+
+# Elements retained after ingest (GHCN element codes)
+elements:
+  - TMAX
+  - TMIN
+  - PRCP
+  - SNOW
+  - SNWD
+  - TAVG
+
+raw_cache_dir: "~/bdcache/ghcn"
+workdir: "~/bdcache/bd05/workdir"
+
+# Where Spark reads/writes the bronze/silver/gold lake.
+#   ""                 -> local workdir above (local[n] mode only)
+#   hdfs://HOST:9000/x -> shared HDFS lake (required on the multi-node cluster:
+#                         executors on B/C cannot write into A's local disk).
+# Override with BD05_LAKE_URI.
+lake_uri: ""
+
+# Partition columns for curated daily Parquet
+partition_cols:
+  - year
+  - station_id
+
+# Quality / unit rules (GHCN-Daily: temps in tenths °C; PRCP in tenths mm)
+cleaning:
+  # Drop rows with non-empty Q-FLAG (quality failure). Empty Q-FLAG = passed.
+  drop_nonzero_qflag: true
+  # Keep only configured elements
+  require_elements: true
+  # Physical plausibility after unit conversion
+  tmax_c_min: -60.0
+  tmax_c_max: 55.0
+  tmin_c_min: -70.0
+  tmin_c_max: 45.0
+  prcp_mm_min: 0.0
+  prcp_mm_max: 500.0
+  # Missing sentinel in raw GHCN value field
+  missing_value: -9999
+
+# Climate thresholds (descriptive only — not causal attribution)
+climate:
+  hot_day_tmax_c: 32.0
+  cold_day_tmin_c: 0.0
+  heavy_rain_mm: 25.0
+  percentiles:
+    - 10
+    - 50
+    - 90
+
+spark:
+  app_name: "BD05_Weather_Climate_Local"
+  master: "local[2]"
+  # 2g keeps the driver safe on a small master (override: BD05_DRIVER_MEMORY)
+  driver_memory: "2g"
+  # Per-executor memory on each worker (override: BD05_EXECUTOR_MEMORY)
+  executor_memory: "1g"
+  # 2 workers x 2 cores = 4 task slots (override: BD05_SHUFFLE_PARTITIONS)
+  shuffle_partitions: 4
+  execution_mode: "local"
+  # Scratch only — must NOT nest workdir/bronze/silver under this path
+  local_dirs: "~/bdcache/bd05/scratch"
+
+baseline:
+  enabled: true
+  sample_rows: 100000
+
+ghcn:
+  landing_page: "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"
+  by_year_template: "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/{year}.csv.gz"
+  stations_url: "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
+  stations_filename: "ghcnd-stations.txt"
+  readme_url: "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+
+# Documented bounded alternative if GHCN downloads are blocked
+open_meteo:
+  enabled_fallback: true
+  landing_page: "https://open-meteo.com/en/docs/historical-weather-api"
+  note: "Use only if GHCN by_year downloads fail; bounded station/day extract."

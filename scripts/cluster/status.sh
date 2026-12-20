@@ -1,31 +1,23 @@
 #!/usr/bin/env bash
-# Run on the MASTER. Shows which daemons run where + HDFS and Spark health.
-source "$(dirname "$0")/../common.sh"
-
-echo "================ Java processes per node ================"
-for host in "${ALL_HOSTS[@]}"; do
-  echo "--- $host"
-  ssh -o ConnectTimeout=5 "$CLUSTER_USER@$host" "source ~/.bashrc >/dev/null 2>&1; jps | grep -v Jps" \
-    || warn "cannot reach $host"
+# Any node: one-screen health check of the cluster.
+source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+echo "This node: $(this_ip)   MASTER_URL=$MASTER_URL   HDFS=$HDFS_URI"
+echo "-- Reachability"
+for h in "$HOST_A" "$HOST_B" "$HOST_C"; do
+  printf '  %-15s ping: ' "$h"; tailscale ping -c 1 --timeout 3s "$h" >/dev/null 2>&1 && echo ok || echo FAIL
 done
-echo
-echo "Expected:  $MASTER_HOST -> NameNode, SecondaryNameNode, Master (+ HistoryServer)"
-echo "           workers      -> DataNode, Worker"
-echo
-echo "================ HDFS report ================"
-hdfs dfsadmin -report 2>/dev/null | grep -E "Live datanodes|^Name:|DFS Remaining:" || warn "HDFS not reachable"
-echo
-echo "================ Spark master ================"
-if curl -s "http://$MASTER_HOST:8080/json/" > /tmp/spark_status.json; then
-  python3 - <<'EOF'
-import json
-s = json.load(open("/tmp/spark_status.json"))
-print(f"Status: {s.get('status')}   alive workers: {s.get('aliveworkers')}   cores: {s.get('cores')}   memory MB: {s.get('memory')}")
-for w in s.get("workers", []):
-    print(f"  - {w['host']:<15} {w['state']:<6} cores={w['cores']} mem={w['memory']}MB")
-EOF
-else
-  warn "Spark master UI not reachable"
-fi
-echo
-echo "Web UIs:  HDFS http://$MASTER_HOST:9870   Spark http://$MASTER_HOST:8080   History http://$MASTER_HOST:18080"
+for p in "$SPARK_MASTER_PORT" "$HDFS_PORT"; do
+  printf '  %s:%s ' "$HOST_A" "$p"; nc -z -w 3 "$HOST_A" "$p" && echo open || echo CLOSED
+done
+echo "-- Spark Master (Alive Workers must be 2)"
+curl -s "http://$HOST_A:$SPARK_MASTER_WEBUI_PORT/json/" | "$VENV_PY" -c '
+import json,sys
+try: d=json.load(sys.stdin)
+except Exception: print("  master UI not reachable"); sys.exit()
+print("  status:", d.get("status"), "| aliveworkers:", d.get("aliveworkers"), "| cores:", d.get("cores"), "| memory MB:", d.get("memory"))
+for w in d.get("workers", []): print("   worker", w["host"], w["state"], "cores", w["cores"], "mem", w["memory"])
+for a in d.get("activeapps", []): print("   active app:", a["name"], a["id"])
+'
+echo "-- HDFS (Live datanodes must be 2)"
+"$HADOOP_HOME/bin/hdfs" dfsadmin -fs "$HDFS_URI" -report 2>/dev/null | grep -E "Live datanodes|^Name:|DFS Remaining:" | head -8 || echo "  HDFS not reachable"
+echo "-- Java daemons on this node"; jps 2>/dev/null | grep -Ev "Jps" || true
