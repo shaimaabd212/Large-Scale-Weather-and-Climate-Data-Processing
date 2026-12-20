@@ -77,6 +77,11 @@ Follows `BD05_5_Milestone_Student_Project_Guide.docx`. Each step says **who** ru
    ```
    To edit code from Windows, run `code /opt/bd05` inside Ubuntu. That opens VS Code in WSL mode.
 
+   **Or keep your existing Windows clone and VS Code window.** In the VS Code terminal, type `wsl`.
+   The prompt changes to `you@pc:/mnt/c/...$`. Then run `bash scripts/setup/node_setup.sh`, which
+   links `/opt/bd05` to that folder, and work from `cd /opt/bd05`. This is a bit slower (files are on
+   the Windows disk), but you keep the Windows VS Code and git you already use.
+
 **A**: put the three IPs into [config/cluster.env](../config/cluster.env) (`HOST_A`, `HOST_B`, `HOST_C`).
 If B's or C's laptop has 4 GB, also set `WORKER_MEMORY=1g`. Commit and push. **B, C**: run `git pull`.
 

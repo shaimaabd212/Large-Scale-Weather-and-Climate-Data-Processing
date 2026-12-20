@@ -12,19 +12,24 @@ echo "== uname"; uname -a
 
 # Executors start /opt/bd05/.venv/bin/python (the driver's python on A), so
 # /opt/bd05 must be the repo on EVERY node — laptop (WSL) or Codespace.
-case "$REPO_ROOT" in
-  /opt/bd05) ;;
-  /workspaces/*)
-    # Codespace: repo lives in /workspaces/<repo>; expose it as /opt/bd05 too
-    if [[ ! -e /opt/bd05 ]]; then sudo ln -s "$REPO_ROOT" /opt/bd05; fi
-    echo "Codespace: /opt/bd05 -> $(readlink -f /opt/bd05)"
-    ;;
-  *) echo "WARNING: repo is at $REPO_ROOT. Clone it to /opt/bd05 on every laptop (see docs/STEP_BY_STEP.md)." >&2 ;;
-esac
+# Repo somewhere else (Codespace /workspaces/<repo>, or the Windows folder seen
+# from WSL as /mnt/c/...): link it as /opt/bd05 and work through the link, so
+# the venv path is /opt/bd05/.venv (no spaces, identical on every node).
+if [[ "$REPO_ROOT" != /opt/bd05 ]]; then
+  if [[ ! -e /opt/bd05 ]]; then
+    sudo ln -s "$REPO_ROOT" /opt/bd05
+  elif [[ "$(readlink -f /opt/bd05)" != "$(readlink -f "$REPO_ROOT")" ]]; then
+    echo "ERROR: /opt/bd05 already points to $(readlink -f /opt/bd05), not $REPO_ROOT" >&2; exit 1
+  fi
+  echo "/opt/bd05 -> $(readlink -f /opt/bd05)"
+  REPO_ROOT=/opt/bd05
+  cd "$REPO_ROOT"
+fi
 
 echo "== apt: JDK 17 + JDK 11 + tools"
-sudo apt-get update -y
-sudo apt-get install -y openjdk-17-jdk-headless openjdk-11-jre-headless \
+APT_WAIT="-o DPkg::Lock::Timeout=900"   # wait if Ubuntu auto-updates hold the lock
+sudo apt-get $APT_WAIT update -y
+sudo apt-get $APT_WAIT install -y openjdk-17-jdk-headless openjdk-11-jre-headless \
   python3-venv python3-pip curl netcat-openbsd
 
 JAVA17="$(ls -d /usr/lib/jvm/java-17-openjdk-* | head -1)"
@@ -47,11 +52,6 @@ BD05_RAW_CACHE=/opt/bdcache/ghcn
 BD05_WORKDIR=/opt/bdcache/bd05/workdir
 ENV
 
-echo "== Tailscale (private network between the three laptops)"
-if ! command -v tailscale >/dev/null 2>&1; then
-  curl -fsSL https://tailscale.com/install.sh | sh
-fi
-
 echo "== Python venv (.venv in repo root — same absolute path on A/B/C)"
 python3 -m venv .venv
 # shellcheck disable=SC1091
@@ -61,6 +61,22 @@ pip install -r requirements.txt
 pip install -e . --no-deps
 python -c "import pyspark, sys; print('pyspark', pyspark.__version__, '| python', sys.version.split()[0])"
 python -c "from bd05.spark_session import build_spark; print('bd05 import ok')"
+
+echo "== Tailscale (private network between the nodes) — last, so a network hiccup can't block the venv"
+if ! command -v tailscale >/dev/null 2>&1; then
+  # A half-finished earlier attempt can leave an empty apt list behind
+  [[ -s /etc/apt/sources.list.d/tailscale.list ]] || sudo rm -f /etc/apt/sources.list.d/tailscale.list
+  for attempt in 1 2 3; do
+    if curl -fsSL --retry 3 https://tailscale.com/install.sh | sh; then break; fi
+    echo "Tailscale install attempt $attempt failed; retrying in 5 s..." >&2; sleep 5
+  done
+fi
+if command -v tailscale >/dev/null 2>&1; then
+  echo "tailscale $(tailscale version | head -1) installed"
+else
+  echo "WARNING: Tailscale did not install (network?). Everything else is done." >&2
+  echo "         Retry later with:  curl -fsSL https://tailscale.com/install.sh | sh" >&2
+fi
 
 echo
 echo "Next: sudo tailscale up --authkey=<key from A> --hostname=bd05-a|b|c ; then tailscale ip -4"
