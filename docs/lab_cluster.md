@@ -4,14 +4,15 @@
 |---|---|
 | HOST_A (Tailscale IP) | 100.… |
 | MASTER_URL | spark://100.…:7077 |
-| Master UI | http://HOST_A:8080 (Codespaces Ports tab → 8080) |
-| Application UI | http://HOST_A:4040 (while a job runs) |
+| Master UI | http://localhost:8080 on A's laptop |
+| Application UI | http://localhost:4040 on A's laptop (while a job runs) |
 | HDFS | hdfs://100.…:9000 · UI :9870 |
 | Spark version (A/B/C) | 4.3.0 / 4.3.0 / 4.3.0 |
 | Hadoop version | 3.4.2 |
 | Java | Spark: 17 · HDFS daemons: 11 |
 | Worker resources | 2 cores · 2 GB each |
-| Network | Tailscale (Codespaces cannot reach each other's raw TCP ports) |
+| Nodes | 3 Windows laptops, WSL2 Ubuntu 24.04, repo at /opt/bd05 |
+| Network | Tailscale inside WSL (WSL NAT + Spark random ports rule out plain LAN IPs) |
 
 ## Proofs
 - [ ] `status.sh` → aliveworkers: 2, Live datanodes (2) (paste output below)

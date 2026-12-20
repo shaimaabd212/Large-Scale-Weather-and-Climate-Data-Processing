@@ -1,10 +1,10 @@
 # BD05 — Large-Scale Weather and Climate Data Processing
 
 PySpark processing of NOAA **GHCN-Daily** multi-year observations on a **3-node Spark standalone
-cluster**: three GitHub Codespaces connected by Tailscale, with an HDFS shared lake.
+cluster**: laptops (WSL2 Ubuntu) and/or GitHub Codespaces, connected by Tailscale, with an HDFS shared lake.
 
 ```
-        CS-A (Student A)                      CS-B (Student B)        CS-C (Student C)
+        A (Student A laptop)                  B (laptop)              C (laptop)
  ┌──────────────────────────────┐      ┌───────────────────┐   ┌───────────────────┐
  │ Spark Master :7077  UI :8080 │◄─────┤ Spark Worker      │   │ Spark Worker      │
  │ HDFS NameNode :9000 UI :9870 │◄─────┤ HDFS DataNode     │   │ HDFS DataNode     │
@@ -18,7 +18,7 @@ cluster**: three GitHub Codespaces connected by Tailscale, with an HDFS shared l
 
 | Step | Code | Output |
 |---|---|---|
-| Download + bronze filter (Python, on A) | `scripts/download_data.py` → `src/bd05/ingest.py` | `~/bdcache/ghcn`, bronze Parquet, `outputs/tables/data_manifest.json` |
+| Download + bronze filter (Python, on A) | `scripts/download_data.py` → `src/bd05/ingest.py` | `/opt/bdcache/ghcn`, bronze Parquet, `outputs/tables/data_manifest.json` |
 | Clean: units, Q-flags, plausibility | `src/bd05/clean.py` | silver `observations_long`, `rejected`, `daily` (partitioned year/station) |
 | Aggregates + Spark SQL KPIs | `src/bd05/aggregates.py` | gold monthly / annual / seasonal / station, `climate_kpis.json` |
 | Benchmarks | `src/bd05/benchmark.py` | `outputs/benchmarks/*` |
@@ -36,7 +36,7 @@ python scripts/download_data.py && python scripts/validate_data.py
 python scripts/run_project.py
 pytest -q
 
-# 3-node cluster (on CS-A, after Milestone 3)
+# 3-node cluster (on A, after Milestone 3)
 source scripts/cluster/driver_env.sh   # BD05_ALLOW_CLUSTER=1, BD05_SPARK_MASTER, BD05_DRIVER_HOST, BD05_LAKE_URI
 python scripts/run_project.py
 ```
@@ -44,7 +44,7 @@ python scripts/run_project.py
 ## Layout
 
 ```
-.devcontainer/   identical Codespace for A/B/C (JDK, venv, Tailscale)
+.devcontainer/   Codespace setup for B/C if they don't use a laptop
 config/          config.yaml (analysis) · cluster.env (node IPs, versions, resources)
 src/bd05/        PySpark package
 scripts/         download/validate/run_project.py · setup/ · cluster/ · data/

@@ -6,7 +6,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # shellcheck disable=SC1091
 set -a; source "$REPO_ROOT/config/cluster.env"; set +a
 
-# Arch-aware JDK paths (Codespaces are amd64; this also covers arm64 VMs)
+# Arch-aware JDK paths (amd64 laptops; also covers arm64)
 if [[ ! -d "$SPARK_JAVA_HOME" ]]; then
   SPARK_JAVA_HOME="$(ls -d /usr/lib/jvm/java-17-openjdk-* 2>/dev/null | head -1 || true)"
 fi
@@ -16,7 +16,9 @@ fi
 
 MASTER_URL="spark://${HOST_A}:${SPARK_MASTER_PORT}"
 HDFS_URI="hdfs://${HOST_A}:${HDFS_PORT}"
-VENV_PY="$REPO_ROOT/.venv/bin/python"
+# /opt/bd05 is the repo on every node (a symlink on Codespaces): same python path everywhere
+if [[ -x /opt/bd05/.venv/bin/python ]]; then VENV_PY=/opt/bd05/.venv/bin/python
+else VENV_PY="$REPO_ROOT/.venv/bin/python"; fi
 
 log()  { printf '\033[1;34m[bd05]\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m[bd05] WARN:\033[0m %s\n' "$*" >&2; }

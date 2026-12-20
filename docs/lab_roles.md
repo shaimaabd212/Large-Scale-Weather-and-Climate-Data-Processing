@@ -1,14 +1,14 @@
 # Lab roles (owner: Student C)
 
-| Codespace | Student | Role | Tailscale IP | GitHub user |
+| Node | Student | Role | Tailscale IP | Laptop (WSL) or Codespace? |
 |---|---|---|---|---|
-| bd05-cs-a | _name_ | Spark Master + HDFS NameNode + Driver | 100.… | … |
-| bd05-cs-b | _name_ | Spark Worker 1 + HDFS DataNode | 100.… | … |
-| bd05-cs-c | _name_ | Spark Worker 2 + HDFS DataNode | 100.… | … |
+| bd05-a | _name_ | Spark Master + HDFS NameNode + Driver | 100.… | … |
+| bd05-b | _name_ | Spark Worker 1 + HDFS DataNode | 100.… | … |
+| bd05-c | _name_ | Spark Worker 2 + HDFS DataNode | 100.… | … |
 
 ## Environment parity (paste the lines printed by `scripts/setup/node_setup.sh`)
 
-| | CS-A | CS-B | CS-C |
+| | A | B | C |
 |---|---|---|---|
 | `uname -a` | | | |
 | JAVA_HOME | | | |

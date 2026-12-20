@@ -29,7 +29,7 @@ def resolve_java_home() -> str | None:
             Path(r"C:\Program Files\Eclipse Adoptium"),
             Path(r"C:\Program Files\Microsoft\jdk-17"),
             Path(r"C:\Program Files\Java"),
-            # Linux / Codespaces (guide: apt openjdk-17-jdk)
+            # Linux / WSL / Codespaces (guide: apt openjdk-17-jdk)
             Path("/usr/lib/jvm/java-17-openjdk-amd64"),
             Path("/usr/lib/jvm/java-17-openjdk-arm64"),
             Path("/usr/lib/jvm/java-21-openjdk-amd64"),
@@ -110,7 +110,7 @@ def _resolve_master(spark_cfg: dict[str, Any]) -> tuple[str, bool]:
     if not master.startswith("local") and not allow:
         raise ValueError(
             f"BD05 refused non-local master={master!r}. "
-            "For the 3-node Codespaces lab set BD05_ALLOW_CLUSTER=1 "
+            "For the 3-node lab set BD05_ALLOW_CLUSTER=1 "
             "and BD05_SPARK_MASTER=spark://HOST_A:7077."
         )
     return master, (not master.startswith("local"))

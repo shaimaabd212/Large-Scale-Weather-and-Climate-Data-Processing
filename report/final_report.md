@@ -10,7 +10,7 @@
 - Volume: _raw bytes_ (`data_manifest.json → totals.raw_bytes`), _lines scanned_, _bronze rows_.
 
 ## 2. Architecture (A)
-- 3 Codespaces on Tailscale; Spark 4.3.0 standalone; HDFS 3.4.2 shared lake.
+- 3 nodes (laptop WSL2 Ubuntu / Codespace — state which) on Tailscale; Spark 4.3.0 standalone; HDFS 3.4.2 shared lake.
 - MASTER_URL `spark://…:7077`, Alive Workers = 2, 2 cores / 2 GB per worker.
 - Diagram: ingest (Python on A) → bronze → HDFS → Spark clean → silver (partitioned year/station) → gold.
 

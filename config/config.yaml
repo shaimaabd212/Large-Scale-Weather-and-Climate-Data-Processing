@@ -3,8 +3,9 @@
 # switched on with environment variables only (see scripts/cluster/driver_env.sh):
 #   BD05_ALLOW_CLUSTER=1  BD05_SPARK_MASTER=spark://HOST_A:7077
 #   BD05_DRIVER_HOST=HOST_A  BD05_LAKE_URI=hdfs://HOST_A:9000/bd05
-# "~" is expanded on every OS. All three nodes use the same Linux user
-# (Codespaces: vscode), so these resolve to identical absolute paths.
+# "~" is expanded on every OS. On the cluster nodes scripts/setup/node_setup.sh
+# writes a git-ignored .env that moves raw cache + workdir to /opt/bdcache,
+# so the absolute paths are identical whatever each student's username is.
 
 project_id: BD05
 

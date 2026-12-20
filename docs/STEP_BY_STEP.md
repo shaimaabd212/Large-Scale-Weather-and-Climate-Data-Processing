@@ -4,58 +4,87 @@ Follows `BD05_5_Milestone_Student_Project_Guide.docx`. Each step says **who** ru
 
 | Node | Student | Runs |
 |---|---|---|
-| **CS-A** | A | Spark Master · HDFS NameNode · Python driver (`run_project.py`) |
-| **CS-B** | B | Spark Worker 1 · HDFS DataNode |
-| **CS-C** | C | Spark Worker 2 · HDFS DataNode |
+| **A** (A's laptop, WSL) | A | Spark Master · HDFS NameNode · Python driver (`run_project.py`) |
+| **B** (laptop *or* Codespace) | B | Spark Worker 1 · HDFS DataNode |
+| **C** (laptop *or* Codespace) | C | Spark Worker 2 · HDFS DataNode |
 
-## Two choices, already made in this repo
+> The guide assumes three Codespaces (CS-A/B/C). A uses a laptop; B and C may each pick a
+> laptop **or** a Codespace — any mix works, because every node joins the same Tailscale network
+> and sees the repo at `/opt/bd05`. Wherever the guide says CS-A, read "A's node".
 
-1. **Each node is a GitHub Codespace** (2-core / 8 GB), as the guide assumes. Your own laptop
-   only runs a browser or VS Code, so a 4 GB laptop is fine for A.
-2. **The Codespaces reach each other over Tailscale.** Codespaces cannot open raw TCP ports to
-   each other, and Spark needs 7077 plus random executor and driver ports. Tailscale gives every
-   Codespace a private `100.x.y.z` address that the other two can reach on any port.
+## Decisions already made in this repo
+
+1. **Each node is WSL2 Ubuntu 24.04 on a Windows laptop.** All commands run *inside WSL*.
+   The repo is cloned to **`/opt/bd05`** and the data lives in **`/opt/bdcache`** on all three
+   laptops. Spark needs identical absolute paths, and putting them under `/opt` makes that
+   independent of each student's Linux username.
+2. **The laptops reach each other over Tailscale, installed inside WSL.** WSL sits behind its
+   own NAT and Spark uses many random ports, so plain Wi-Fi IPs don't work reliably. Tailscale
+   gives each WSL a private `100.x.y.z` address that the other two can reach on any port, even
+   on different networks.
 3. **The Spark lake is in HDFS** (`hdfs://HOST_A:9000/bd05`). Copying the input files to every
    node (guide step 2.3) only makes *reads* work. On a multi-node cluster, the executors on B and
    C also *write* silver and gold to their own disks. The driver on A then can't read them back,
    so the run fails. A small HDFS (NameNode on A, DataNodes on B and C) gives all three nodes one
-   shared path. In local mode (tests), nothing changes: the lake stays in `~/bdcache`.
+   shared path. In local mode (tests), nothing changes.
 
 ---
 
-## Milestone 1: Codespaces, roles, scaffold (60–90 min)
+## Milestone 1: Laptops, roles, scaffold (60–90 min)
 
-**A**
+**A** (once)
 1. Push this repo, then go to GitHub → *Settings → Collaborators* and add B and C with **Write** access.
 2. Create a free account at <https://tailscale.com>, then go to *Settings → Keys → Generate auth key*
    (Reusable: on). Send the `tskey-auth-…` key to B and C **privately** (it must never go in git).
 
-**A, B, C** (each from their own GitHub account)
-1. On the repo page: *Code → Codespaces → Create codespace on main*. Rename it
-   `bd05-cs-a` / `bd05-cs-b` / `bd05-cs-c`.
-   The devcontainer installs JDK 17 + 11, creates `.venv` and installs `requirements.txt`
-   automatically (`scripts/setup/node_setup.sh`). Wait for it to finish.
-2. Set *GitHub → Settings → Codespaces → Default idle timeout* to **120 min**. Otherwise the
-   cluster dies when a node goes idle.
-3. In a terminal:
+**Students on a Codespace (B and/or C)**
+1. On the GitHub repo page: *Code → Codespaces → Create codespace on main*. Wait for the setup to
+   finish. It runs `scripts/setup/node_setup.sh` automatically (JDK, Tailscale, `.venv`, and the
+   `/opt/bd05` → repo link).
+2. Go to *GitHub → Settings → Codespaces → Default idle timeout* and set **120 min**. Otherwise the
+   worker disappears mid-session. The free quota is about 60 hours a month on a 2-core machine, so
+   **stop the Codespace** after each session.
+3. In the Codespace terminal:
    ```bash
-   uname -a
    source .venv/bin/activate
-   java -version; python -c "import pyspark; print(pyspark.__version__)"   # must be 4.3.0 on all three
-   python -c "from bd05.spark_session import build_spark; print('ok')"
-   pytest -q                                                                # local gateway check
-   sudo tailscale up --authkey=tskey-auth-XXXX --hostname=bd05-cs-a          # -b / -c on the others
-   tailscale ip -4                                                          # send this IP to A
+   python -c "import pyspark; print(pyspark.__version__)"    # must be 4.3.0
+   readlink -f /opt/bd05                                      # must print /workspaces/<repo>
+   pytest -q
+   sudo tailscale up --authkey=tskey-auth-XXXX --hostname=bd05-b   # or bd05-c
+   tailscale ip -4                                            # send this IP to A
    ```
+   Then skip to "**A**: put the three IPs…" below.
 
-**A**: put the three IPs into [config/cluster.env](../config/cluster.env) (`HOST_A`, `HOST_B`, `HOST_C`),
-then commit and push. **B, C**: run `git pull`.
+**Students on a laptop (A, and B/C if not on a Codespace)**
+1. Make sure WSL Ubuntu is installed. In Windows PowerShell: `wsl --install -d Ubuntu-24.04`
+   (skip this if you already have it). Then open the **Ubuntu** terminal. *Everything below runs there.*
+2. Make sure systemd is on, which Tailscale needs: `cat /etc/wsl.conf` must contain
+   `[boot]` and `systemd=true`. If it doesn't, add those lines, run `wsl --shutdown` in PowerShell
+   and reopen Ubuntu.
+3. If the laptop has **4 GB RAM**: in Windows, create `C:\Users\<you>\.wslconfig` with
+   `[wsl2]` and `memory=3GB` on separate lines, then run `wsl --shutdown`. (By default WSL gets only half of the RAM.)
+4. Clone to the shared path and set up:
+   ```bash
+   sudo mkdir -p /opt/bd05 && sudo chown $USER /opt/bd05
+   git clone https://github.com/shaimaabd212/Large-Scale-Weather-and-Climate-Data-Processing.git /opt/bd05
+   cd /opt/bd05
+   bash scripts/setup/node_setup.sh        # JDK 17 + 11, Tailscale, /opt/bdcache, .venv, pip install
+   source ~/.bashrc && source .venv/bin/activate
+   python -c "import pyspark; print(pyspark.__version__)"   # must be 4.3.0 on all three
+   pytest -q                                                 # local gateway check
+   sudo tailscale up --authkey=tskey-auth-XXXX --hostname=bd05-a   # bd05-b / bd05-c on the others
+   tailscale ip -4                                           # send this IP to A
+   ```
+   To edit code from Windows, run `code /opt/bd05` inside Ubuntu. That opens VS Code in WSL mode.
+
+**A**: put the three IPs into [config/cluster.env](../config/cluster.env) (`HOST_A`, `HOST_B`, `HOST_C`).
+If B's or C's laptop has 4 GB, also set `WORKER_MEMORY=1g`. Commit and push. **B, C**: run `git pull`.
 
 **C**: fill in [docs/lab_roles.md](lab_roles.md) with names, IPs and the version lines printed by
 `node_setup.sh`.
 
-✅ Exit: three Codespaces show the same `JAVA_HOME` and pyspark 4.3.0, `tailscale ping <other IP>` works,
-and `lab_roles.md` is committed.
+✅ Exit: all three laptops show the same `JAVA_HOME`, pyspark 4.3.0 and repo path `/opt/bd05`,
+`tailscale ping <other IP>` works, and `lab_roles.md` is committed.
 
 ---
 
@@ -66,13 +95,13 @@ and `lab_roles.md` is committed.
 source .venv/bin/activate
 python scripts/download_data.py     # ~1 GB download, then a pure-Python filter of ~185M lines (20–40 min)
 python scripts/validate_data.py     # must print "status": "PASS"
-bash scripts/data/serve_raw_cache.sh   # writes SHA256SUMS and serves ~/bdcache/ghcn over Tailscale
+bash scripts/data/serve_raw_cache.sh   # writes SHA256SUMS and serves /opt/bdcache/ghcn over Tailscale
 ```
 Fill in [docs/lab_station_list.md](lab_station_list.md) (years, 25 stations, elements, QC policy).
 
 **B and C** (while A is serving)
 ```bash
-bash scripts/data/fetch_raw_from_master.sh   # copies to the SAME path ~/bdcache/ghcn and checks sha256
+bash scripts/data/fetch_raw_from_master.sh   # copies to the SAME path /opt/bdcache/ghcn and checks sha256
 ```
 Every line must say `OK`. Commit `outputs/tables/ghcn_checksum_verify_<host>.txt`.
 
@@ -97,7 +126,7 @@ spark-submit --version
 ```bash
 bash scripts/cluster/start_master.sh     # NameNode (formats once) + Spark Master
 ```
-Open the **Ports** tab → 8080 (Master UI). It shows *Alive Workers: 0* until B and C start.
+Open <http://localhost:8080> in the Windows browser on A's laptop (Master UI). It shows *Alive Workers: 0* until B and C start.
 
 **B and C**
 ```bash
@@ -129,8 +158,8 @@ The run ends by printing every executor with its task count. B's and C's IPs mus
 
 While it runs:
 - **A**: Master UI :8080 shows workers busy and cores in use.
-- **B**: `tail -f ~/bdcache/spark-work/app-*/*/stderr` shows tasks arriving on the worker.
-- **C**: Application UI :4040 → **Executors** and **Stages** tabs. Screenshot both and save them in `report/figures/`.
+- **B**: `tail -f /opt/bdcache/spark-work/app-*/*/stderr` shows tasks arriving on the worker.
+- **C**: Application UI <http://localhost:4040> (on A's screen) → **Executors** and **Stages** tabs. Screenshot both and save them in `report/figures/`.
 
 Then for an honest comparison, **A** runs the same job in local mode:
 ```bash
@@ -188,12 +217,15 @@ sections, B the data and cleaning sections, and C the results, ethics and demo.
 
 ---
 
-## Every session (Codespaces stop when idle)
+## Every cluster session
 
-1. Start all three Codespaces. If `tailscale ip -4` fails, run `sudo tailscale up` again (the IP usually stays the same).
+1. Laptops: plugged in, **sleep disabled**, and an **Ubuntu terminal kept open** (WSL shuts
+   down when no terminal is open). Codespaces: start them from github.com/codespaces.
+   On every node, check `tailscale ip -4`; if it fails, run `sudo tailscale up`. The IP usually stays
+   the same; if it changes, update `cluster.env`.
 2. **A**: `bash scripts/cluster/start_master.sh`. **B and C**: `bash scripts/cluster/start_worker.sh`.
 3. Anyone: `bash scripts/cluster/status.sh`.
-4. When finished: **B and C** run `stop_worker.sh` and **A** runs `stop_master.sh`. Then stop the Codespaces to save quota.
+4. When finished: **B and C** run `stop_worker.sh`, then **A** runs `stop_master.sh`. Codespace users then **stop their Codespace**.
 
 ## Troubleshooting
 
@@ -203,15 +235,23 @@ sections, B the data and cleaning sections, and C the results, ethics and demo.
 | App hangs at *Initial job has not accepted any resources* | Workers are busy or have too little memory. Check Alive Workers and cores in the UI. Lower `BD05_EXECUTOR_MEMORY` to `512m` |
 | Executors start then die: `Failed to connect to <A>:<port>` | Driver host is wrong. Run `source scripts/cluster/driver_env.sh` again (`BD05_DRIVER_HOST` = A's Tailscale IP) |
 | `InvalidClassException` / serialVersionUID errors | Version mismatch. pyspark and `/opt/spark` must both be 4.3.0 on every node |
-| `Live datanodes (0)` | Run `start_worker.sh` on B/C. If you re-formatted the NameNode, delete `~/bdcache/hdfs/data` on B and C (clusterID mismatch) |
+| `Live datanodes (0)` | Run `start_worker.sh` on B/C. If you re-formatted the NameNode, delete `/opt/bdcache/hdfs/data` on B and C (clusterID mismatch) |
 | Warning `Cluster master ... with a LOCAL lake` | You forgot `source scripts/cluster/driver_env.sh` (`BD05_LAKE_URI` is unset) |
-| `tailscale ping` works but `nc -vz HOST_A 7077` fails | Tailscale is in userspace mode (no `/dev/net/tun`). Rebuild the Codespace (*Command Palette → Codespaces: Rebuild Container*) so `runArgs` applies, then `sudo tailscale up` again |
-| Codespace RAM is full on A | `export BD05_DRIVER_MEMORY=1g` before the run |
+| Codespace: `tailscale ping` works but `nc -vz HOST_A 7077` fails | Tailscale is in userspace mode. *Command Palette → Codespaces: Rebuild Container*, then `sudo tailscale up` again |
+| Codespace: `readlink -f /opt/bd05` prints nothing | Run `bash scripts/setup/node_setup.sh` again |
+| `tailscale up`: *failed to connect to local tailscaled* | systemd is off in WSL. Add `[boot]` and `systemd=true` to `/etc/wsl.conf`, run `wsl --shutdown`, reopen Ubuntu |
+| Cluster dies after a while | A laptop slept or its WSL shut down. Keep an Ubuntu terminal open and disable sleep |
+| Tailscale also installed on Windows itself | Fine, but use the **WSL** IP (`tailscale ip -4` inside Ubuntu) in `cluster.env` |
+| A runs out of RAM (`free -m`) | `export BD05_DRIVER_MEMORY=1g` before the run; raise `memory=` in `.wslconfig` |
 
-## Not using Codespaces?
+## Mixing laptops and Codespaces: why it works
 
-The same scripts work on Ubuntu 24.04, either in WSL2 or in a VM. The rules:
-- Use the same Linux user on all three machines and clone the repo to the **same absolute path**.
-  The executors use `<repo>/.venv/bin/python`.
-- Install Tailscale inside each Linux environment.
-- On a 4 GB master, use `export BD05_DRIVER_MEMORY=1g` and close other programs.
+- **Network:** Tailscale runs inside WSL on laptops and inside the Codespace (devcontainer feature
+  plus `/dev/net/tun`). All nodes share one tailnet through A's auth key.
+- **Same Python path:** executors start `/opt/bd05/.venv/bin/python`. On a laptop that is the
+  clone, and on a Codespace `node_setup.sh` makes `/opt/bd05` a link to `/workspaces/<repo>`.
+  Both use Ubuntu 24.04 and Python 3.12.
+- **Same data path:** `/opt/bdcache` exists on every node.
+- **UIs:** A opens <http://localhost:8080> / `:4040` / `:9870` in the browser. Codespace users
+  can open the same pages at `http://<HOST_A>:8080` only if Tailscale is also installed on their
+  own computer; otherwise A shares their screen.

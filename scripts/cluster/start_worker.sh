@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Milestone 3, Step 3.5 — run on CS-B and CS-C.
+# Milestone 3, Step 3.5 — run on B's and C's laptops (inside WSL).
 # Starts an HDFS DataNode and a Spark Worker that registers with A's master.
 #   bash scripts/cluster/start_worker.sh
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 require_placeholders_filled
 MY_IP="$(this_ip)"
-[[ "$MY_IP" != "$HOST_A" ]] || die "This is CS-A. Workers run on B and C."
+[[ "$MY_IP" != "$HOST_A" ]] || die "This is A's node. Workers run on B and C."
 
 log "Checking that the master is reachable from $MY_IP"
 nc -vz -w 5 "$HOST_A" "$SPARK_MASTER_PORT" || die "Cannot reach $HOST_A:$SPARK_MASTER_PORT — is start_master.sh running on A and Tailscale up on both?"

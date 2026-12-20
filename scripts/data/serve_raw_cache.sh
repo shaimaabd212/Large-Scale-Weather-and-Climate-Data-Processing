@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Milestone 2, Step 2.3 — run on CS-A AFTER `python scripts/download_data.py`.
+# Milestone 2, Step 2.3 — run on A AFTER `python scripts/download_data.py`.
 # Writes SHA256SUMS for the GHCN cache and serves it over the Tailscale network
 # so B and C can copy it to the SAME absolute path. Ctrl+C when both are done.
 source "$(dirname "${BASH_SOURCE[0]}")/../cluster/common.sh"

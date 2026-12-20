@@ -47,7 +47,7 @@ cat > "$CONF/hdfs-site.xml" <<EOF
   <!-- Tailscale IPs have no reverse DNS: do not require it -->
   <property><name>dfs.namenode.datanode.registration.ip-hostname-check</name><value>false</value></property>
   <property><name>dfs.datanode.hostname</name><value>${MY_IP}</value></property>
-  <!-- Lab cluster, one Linux user (vscode) everywhere -->
+  <!-- Lab cluster, no HDFS permission checks between users -->
   <property><name>dfs.permissions.enabled</name><value>false</value></property>
 </configuration>
 EOF

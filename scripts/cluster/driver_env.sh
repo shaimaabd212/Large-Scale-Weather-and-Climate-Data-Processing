@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Milestone 4, Step 4.1 — SOURCE this on CS-A before running the pipeline:
+# Milestone 4, Step 4.1 — SOURCE this on A before running the pipeline:
 #   source .venv/bin/activate
 #   source scripts/cluster/driver_env.sh
 #   python scripts/run_project.py

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Milestone 3, Step 3.6 — run on CS-A once Alive Workers = 2.
+# Milestone 3, Step 3.6 — run on A once Alive Workers = 2.
 # Cluster proof before the BD05 pipeline. Watch Master UI while it runs.
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 require_placeholders_filled

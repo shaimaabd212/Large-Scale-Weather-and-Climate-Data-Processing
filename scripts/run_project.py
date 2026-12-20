@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 def _preflight_java() -> None:
     if os.name != "nt":
-        # Linux / Codespaces: JAVA_HOME from ~/.bashrc; spark_session finds it.
+        # Linux / WSL: JAVA_HOME from ~/.bashrc; spark_session finds it.
         os.environ["PYSPARK_PYTHON"] = sys.executable
         os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
         return
