@@ -4,7 +4,7 @@ PySpark processing of NOAA **GHCN-Daily** multi-year observations on a **3-node 
 cluster**: laptops (WSL2 Ubuntu) and/or GitHub Codespaces, connected by Tailscale, with an HDFS shared lake.
 
 ```
-        A (Student A laptop)                  B (laptop)              C (laptop)
+        A — Shaima (laptop)              B — Heba (laptop)     C — Yasmina (laptop)
  ┌──────────────────────────────┐      ┌───────────────────┐   ┌───────────────────┐
  │ Spark Master :7077  UI :8080 │◄─────┤ Spark Worker      │   │ Spark Worker      │
  │ HDFS NameNode :9000 UI :9870 │◄─────┤ HDFS DataNode     │   │ HDFS DataNode     │
@@ -13,6 +13,14 @@ cluster**: laptops (WSL2 Ubuntu) and/or GitHub Codespaces, connected by Tailscal
 ```
 
 **👉 Start here: [docs/STEP_BY_STEP.md](docs/STEP_BY_STEP.md)**. It covers all five milestones and says who runs what.
+
+## Team
+
+| Node | Student | Runs |
+|---|---|---|
+| A | Shaima | Spark Master, HDFS NameNode, driver (`run_project.py`) |
+| B | Heba | Spark Worker, HDFS DataNode |
+| C | Yasmina | Spark Worker, HDFS DataNode |
 
 ## Pipeline
 
