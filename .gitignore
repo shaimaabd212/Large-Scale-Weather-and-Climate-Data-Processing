@@ -23,3 +23,6 @@ spark-warehouse/
 build/
 # May hold local overrides or secrets (e.g. a Tailscale auth key) — never commit
 .env
+
+# Private agent briefs (shared with teammates directly, not via git)
+docs/agents/

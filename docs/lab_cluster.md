@@ -11,8 +11,8 @@
 | Hadoop version | 3.4.2 |
 | Java | Spark: 17 · HDFS daemons: 11 |
 | Worker resources | 2 cores · 2 GB each (`config/cluster.env`) |
-| Nodes | A: laptop (WSL2 Ubuntu 24.04) · B: GitHub Codespace · C: _pending_ |
-| Network | Tailscale inside WSL / Codespace. A↔B goes through the DERP relay in Frankfurt (~125 ms), not a direct path — expect extra latency in cluster timings |
+| Nodes | A: laptop (WSL2 Ubuntu 24.04) · B: GitHub Codespace · C: GitHub Codespace |
+| Network | Tailscale inside WSL / Codespace. A↔B goes through the DERP relay in Frankfurt (~125 ms) and A↔C through Amsterdam (~110–130 ms), not direct paths — expect extra latency in cluster timings |
 
 ## Proofs
 - [ ] `status.sh` → aliveworkers: 2, Live datanodes (2) (paste output below)

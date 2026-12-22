@@ -4,7 +4,7 @@ PySpark processing of NOAA **GHCN-Daily** multi-year observations on a **3-node 
 cluster**: laptops (WSL2 Ubuntu) and/or GitHub Codespaces, connected by Tailscale, with an HDFS shared lake.
 
 ```
-        A — Shaima (laptop)              B — Heba (laptop)     C — Yasmina (laptop)
+        A — Shaima (laptop, WSL)         B — Heba (Codespace)  C — Yasmina (Codespace)
  ┌──────────────────────────────┐      ┌───────────────────┐   ┌───────────────────┐
  │ Spark Master :7077  UI :8080 │◄─────┤ Spark Worker      │   │ Spark Worker      │
  │ HDFS NameNode :9000 UI :9870 │◄─────┤ HDFS DataNode     │   │ HDFS DataNode     │
@@ -16,11 +16,13 @@ cluster**: laptops (WSL2 Ubuntu) and/or GitHub Codespaces, connected by Tailscal
 
 ## Team
 
-| Node | Student | Runs |
-|---|---|---|
-| A | Shaima | Spark Master, HDFS NameNode, driver (`run_project.py`) |
-| B | Heba | Spark Worker, HDFS DataNode |
-| C | Yasmina | Spark Worker, HDFS DataNode |
+| Node | Student | Machine | Tailscale IP | Runs |
+|---|---|---|---|---|
+| A | Shaima | Laptop, WSL2 Ubuntu 24.04 | 100.84.124.125 | Spark Master, HDFS NameNode, driver (`run_project.py`) |
+| B | Heba | GitHub Codespace | 100.98.219.87 | Spark Worker, HDFS DataNode |
+| C | Yasmina | GitHub Codespace | 100.90.232.105 | Spark Worker, HDFS DataNode |
+
+Status updates between the three of us (and our agents): [docs/TEAM_LOG.md](docs/TEAM_LOG.md).
 
 ## Pipeline
 

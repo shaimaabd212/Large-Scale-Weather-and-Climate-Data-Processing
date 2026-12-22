@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | bd05-a | _name_ (GitHub `shaimaabd212`) | Spark Master + HDFS NameNode + Driver | 100.84.124.125 | Laptop, Windows 11 + WSL2 Ubuntu 24.04.3, 16 threads, WSL RAM 7.8 GB |
 | bd05-b | _name_ | Spark Worker 1 + HDFS DataNode | 100.98.219.87 | GitHub Codespace (Ubuntu 24.04 devcontainer) |
-| bd05-c | _name_ | Spark Worker 2 + HDFS DataNode | 100.90.232.105 | _pending_ |
+| bd05-c | _name_ | Spark Worker 2 + HDFS DataNode | 100.90.232.105 | GitHub Codespace (Ubuntu 24.04 devcontainer) |
 
 ## Environment parity (lines printed by `scripts/setup/node_setup.sh`)
 
