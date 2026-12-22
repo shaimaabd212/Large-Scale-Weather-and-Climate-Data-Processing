@@ -1,0 +1,57 @@
+{
+  "project": "BD05",
+  "status": "PASS",
+  "year_files": [
+    {
+      "year": 2020,
+      "path": "/opt/bdcache/ghcn/2020.csv.gz",
+      "bytes": 173924662,
+      "ok": true
+    },
+    {
+      "year": 2021,
+      "path": "/opt/bdcache/ghcn/2021.csv.gz",
+      "bytes": 176931875,
+      "ok": true
+    },
+    {
+      "year": 2022,
+      "path": "/opt/bdcache/ghcn/2022.csv.gz",
+      "bytes": 177274980,
+      "ok": true
+    },
+    {
+      "year": 2023,
+      "path": "/opt/bdcache/ghcn/2023.csv.gz",
+      "bytes": 177641623,
+      "ok": true
+    },
+    {
+      "year": 2024,
+      "path": "/opt/bdcache/ghcn/2024.csv.gz",
+      "bytes": 178086840,
+      "ok": true
+    }
+  ],
+  "stations_inventory": {
+    "path": "/opt/bdcache/ghcn/ghcnd-stations.txt",
+    "ok": true,
+    "bytes": 11441526
+  },
+  "unit_conversion_smoke": true,
+  "bronze": {
+    "rows": 202497,
+    "ok": true,
+    "meta_kept_rows": 202497,
+    "path": "/opt/bdcache/bd05/workdir/bronze/observations"
+  },
+  "silver_daily": {
+    "ok": null,
+    "note": "Silver not built yet (optional for validate)"
+  },
+  "climate_kpis": {
+    "ok": null,
+    "note": "KPIs not generated yet"
+  },
+  "issues": []
+}

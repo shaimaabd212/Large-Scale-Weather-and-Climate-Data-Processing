@@ -14,8 +14,8 @@ PYSPARK_VER="$("$VENV_PY" -c 'import pyspark; print(pyspark.__version__)')"
 
 TGZ="spark-${SPARK_VERSION}-bin-hadoop3.tgz"
 if [[ ! -d "/opt/spark-${SPARK_VERSION}-bin-hadoop3" ]]; then
-  log "Downloading $TGZ (~400 MB)"
-  sudo curl -fL -o "/opt/$TGZ" "https://archive.apache.org/dist/spark/spark-${SPARK_VERSION}/${TGZ}"
+  log "Downloading $TGZ (~560 MB)"
+  fetch_apache "spark/spark-${SPARK_VERSION}/${TGZ}" "/opt/$TGZ"
   sudo tar -xzf "/opt/$TGZ" -C /opt
   sudo rm -f "/opt/$TGZ"
 fi

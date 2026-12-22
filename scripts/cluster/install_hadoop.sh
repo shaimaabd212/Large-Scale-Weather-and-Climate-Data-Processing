@@ -16,8 +16,7 @@ require_placeholders_filled
 TGZ="hadoop-${HADOOP_VERSION}-lean.tar.gz"
 if [[ ! -d "/opt/hadoop-${HADOOP_VERSION}" ]]; then
   log "Downloading $TGZ (~500 MB)"
-  sudo curl -fL -o "/opt/$TGZ" \
-    "https://archive.apache.org/dist/hadoop/common/hadoop-${HADOOP_VERSION}/${TGZ}"
+  fetch_apache "hadoop/common/hadoop-${HADOOP_VERSION}/${TGZ}" "/opt/$TGZ"
   sudo tar -xzf "/opt/$TGZ" -C /opt
   sudo rm -f "/opt/$TGZ"
 fi

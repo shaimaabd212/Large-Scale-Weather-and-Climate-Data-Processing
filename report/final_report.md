@@ -6,8 +6,9 @@
 > Descriptive climate statistics only — no causal climate attribution. Missing ≠ zero.
 
 ## 1. Problem and data
-- NOAA GHCN-Daily `by_year`, years _2020–2024_, 25 US stations, elements TMAX/TMIN/TAVG/PRCP/SNOW/SNWD.
-- Volume: _raw bytes_ (`data_manifest.json → totals.raw_bytes`), _lines scanned_, _bronze rows_.
+- NOAA GHCN-Daily `by_year`, years 2020–2024, 25 US stations (all found in the inventory), elements TMAX/TMIN/TAVG/PRCP/SNOW/SNWD.
+- Volume: 5 files, 883,859,980 bytes compressed; 190,233,913 lines scanned; 202,497 bronze rows kept
+  (missing `-9999` values dropped, never set to zero). Downloaded 2026-12-21 (`data_manifest.json`).
 
 ## 2. Architecture (A)
 - 3 nodes (laptop WSL2 Ubuntu / Codespace — state which) on Tailscale; Spark 4.3.0 standalone; HDFS 3.4.2 shared lake.

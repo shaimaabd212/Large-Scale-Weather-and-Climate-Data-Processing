@@ -1,0 +1,296 @@
+{
+  "project": "BD05",
+  "generated_utc": "2026-12-21T13:45:53.143076+00:00",
+  "source": "NOAA NCEI GHCN-Daily by_year extracts (public domain)",
+  "year_files": [
+    {
+      "year": 2020,
+      "filename": "2020.csv.gz",
+      "path": "/opt/bdcache/ghcn/2020.csv.gz",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/2020.csv.gz",
+      "bytes": 173924662,
+      "sha256": "bac1d6ba080ed666e69fce6266f56a9c0c90252514d391c57776fa935b88d333",
+      "accessed_utc": "2026-12-21T13:23:16.332901+00:00"
+    },
+    {
+      "year": 2021,
+      "filename": "2021.csv.gz",
+      "path": "/opt/bdcache/ghcn/2021.csv.gz",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/2021.csv.gz",
+      "bytes": 176931875,
+      "sha256": "1cc515e41c24fa50e965eb5028b15956d23f9f0fa25c3a1f18507700bee88d55",
+      "accessed_utc": "2026-12-21T13:26:59.146235+00:00"
+    },
+    {
+      "year": 2022,
+      "filename": "2022.csv.gz",
+      "path": "/opt/bdcache/ghcn/2022.csv.gz",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/2022.csv.gz",
+      "bytes": 177274980,
+      "sha256": "4794ed980ce156d93f0fc86195bef1a370e562ab7db92154db1719eb7a5fdf85",
+      "accessed_utc": "2026-12-21T13:36:00.021406+00:00"
+    },
+    {
+      "year": 2023,
+      "filename": "2023.csv.gz",
+      "path": "/opt/bdcache/ghcn/2023.csv.gz",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/2023.csv.gz",
+      "bytes": 177641623,
+      "sha256": "ec177e3947a33bbbbb8e8d165e13de0a3cf339f5231a748c185000b552975b04",
+      "accessed_utc": "2026-12-21T13:39:39.867383+00:00"
+    },
+    {
+      "year": 2024,
+      "filename": "2024.csv.gz",
+      "path": "/opt/bdcache/ghcn/2024.csv.gz",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/2024.csv.gz",
+      "bytes": 178086840,
+      "sha256": "09277ff2993b6964906dc87c2a549b9a148fc0e6651c94c1cdf9f41826b9ba89",
+      "accessed_utc": "2026-12-21T13:43:38.785433+00:00"
+    }
+  ],
+  "stations_inventory": {
+    "filename": "ghcnd-stations.txt",
+    "path": "/opt/bdcache/ghcn/ghcnd-stations.txt",
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt",
+    "bytes": 11441526,
+    "approx_rows": 133041,
+    "sha256": "c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056",
+    "accessed_utc": "2026-12-21T13:43:52.975292+00:00"
+  },
+  "stations_found": [
+    {
+      "station_id": "USW00003145",
+      "latitude": 32.65,
+      "longitude": -114.6167,
+      "elevation_m": 64.9,
+      "name": "YUMA MCAS"
+    },
+    {
+      "station_id": "USW00003728",
+      "latitude": 33.1533,
+      "longitude": -79.3636,
+      "elevation_m": 2.7,
+      "name": "MCCLELLANVILLE 7 NE"
+    },
+    {
+      "station_id": "USW00003928",
+      "latitude": 37.6544,
+      "longitude": -97.4431,
+      "elevation_m": 426.7,
+      "name": "WICHITA"
+    },
+    {
+      "station_id": "USW00012839",
+      "latitude": 25.7881,
+      "longitude": -80.3169,
+      "elevation_m": 1.5,
+      "name": "MIAMI INTL AP"
+    },
+    {
+      "station_id": "USW00012960",
+      "latitude": 29.9844,
+      "longitude": -95.3608,
+      "elevation_m": 27.4,
+      "name": "HOUSTON INTERCONTINENTAL AP"
+    },
+    {
+      "station_id": "USW00013722",
+      "latitude": 35.8922,
+      "longitude": -78.7819,
+      "elevation_m": 120.4,
+      "name": "RALEIGH AP"
+    },
+    {
+      "station_id": "USW00013874",
+      "latitude": 33.6297,
+      "longitude": -84.4422,
+      "elevation_m": 308.2,
+      "name": "ATLANTA HARTSFIELD-JACKSON INT"
+    },
+    {
+      "station_id": "USW00013881",
+      "latitude": 35.2225,
+      "longitude": -80.9544,
+      "elevation_m": 222.5,
+      "name": "CHARLOTTE DOUGLAS AP"
+    },
+    {
+      "station_id": "USW00013897",
+      "latitude": 36.1106,
+      "longitude": -86.6881,
+      "elevation_m": 178.9,
+      "name": "NASHVILLE INTL AP"
+    },
+    {
+      "station_id": "USW00013904",
+      "latitude": 30.1831,
+      "longitude": -97.68,
+      "elevation_m": 146.6,
+      "name": "AUSTIN BERGSTROM INTL AP"
+    },
+    {
+      "station_id": "USW00014735",
+      "latitude": 42.7472,
+      "longitude": -73.7992,
+      "elevation_m": 85.3,
+      "name": "ALBANY INTL AP"
+    },
+    {
+      "station_id": "USW00014739",
+      "latitude": 42.3606,
+      "longitude": -71.0097,
+      "elevation_m": 3.4,
+      "name": "BOSTON"
+    },
+    {
+      "station_id": "USW00014839",
+      "latitude": 42.955,
+      "longitude": -87.9044,
+      "elevation_m": 203.3,
+      "name": "MILWAUKEE MITCHELL AP"
+    },
+    {
+      "station_id": "USW00014853",
+      "latitude": 42.2367,
+      "longitude": -83.5264,
+      "elevation_m": 215.8,
+      "name": "DETROIT WILLOW RUN AP"
+    },
+    {
+      "station_id": "USW00014922",
+      "latitude": 44.8853,
+      "longitude": -93.2314,
+      "elevation_m": 254.5,
+      "name": "MINNEAPOLIS-ST PAUL INTL AP"
+    },
+    {
+      "station_id": "USW00014926",
+      "latitude": 45.5442,
+      "longitude": -94.0517,
+      "elevation_m": 310.3,
+      "name": "ST CLOUD RGNL AP"
+    },
+    {
+      "station_id": "USW00021504",
+      "latitude": 19.7192,
+      "longitude": -155.0489,
+      "elevation_m": 8.8,
+      "name": "HILO INTL AP 87"
+    },
+    {
+      "station_id": "USW00023050",
+      "latitude": 35.0419,
+      "longitude": -106.6156,
+      "elevation_m": 1618.5,
+      "name": "ALBUQUERQUE INTL AP"
+    },
+    {
+      "station_id": "USW00023174",
+      "latitude": 33.9381,
+      "longitude": -118.3867,
+      "elevation_m": 29.6,
+      "name": "LOS ANGELES INTL AP"
+    },
+    {
+      "station_id": "USW00024033",
+      "latitude": 45.8072,
+      "longitude": -108.5461,
+      "elevation_m": 1094.2,
+      "name": "BILLINGS INTL AP"
+    },
+    {
+      "station_id": "USW00024131",
+      "latitude": 43.5669,
+      "longitude": -116.2406,
+      "elevation_m": 860.5,
+      "name": "BOISE AIR TERMINAL"
+    },
+    {
+      "station_id": "USW00024233",
+      "latitude": 47.4447,
+      "longitude": -122.3144,
+      "elevation_m": 112.5,
+      "name": "SEATTLE TACOMA AP"
+    },
+    {
+      "station_id": "USW00093037",
+      "latitude": 38.8094,
+      "longitude": -104.6886,
+      "elevation_m": 1884.3,
+      "name": "COLORADO SPRINGS MUNI AP"
+    },
+    {
+      "station_id": "USW00093805",
+      "latitude": 30.3975,
+      "longitude": -84.3289,
+      "elevation_m": 53.9,
+      "name": "TALLAHASSEE"
+    },
+    {
+      "station_id": "USW00094847",
+      "latitude": 42.2311,
+      "longitude": -83.3311,
+      "elevation_m": 192.0,
+      "name": "DETROIT METRO AP"
+    }
+  ],
+  "bronze": {
+    "path": "/opt/bdcache/bd05/workdir/bronze/observations",
+    "kept_rows": 202497,
+    "scanned_lines": 190233913,
+    "part_files": 5,
+    "per_year": [
+      {
+        "year": 2020,
+        "scanned_lines": 37168315,
+        "kept_rows": 40238,
+        "source_bytes": 173924662
+      },
+      {
+        "year": 2021,
+        "scanned_lines": 38133523,
+        "kept_rows": 40132,
+        "source_bytes": 176931875
+      },
+      {
+        "year": 2022,
+        "scanned_lines": 38181514,
+        "kept_rows": 40118,
+        "source_bytes": 177274980
+      },
+      {
+        "year": 2023,
+        "scanned_lines": 38294489,
+        "kept_rows": 40361,
+        "source_bytes": 177641623
+      },
+      {
+        "year": 2024,
+        "scanned_lines": 38456072,
+        "kept_rows": 41648,
+        "source_bytes": 178086840
+      }
+    ],
+    "elements": [
+      "PRCP",
+      "SNOW",
+      "SNWD",
+      "TAVG",
+      "TMAX",
+      "TMIN"
+    ],
+    "reused": false
+  },
+  "totals": {
+    "year_files": 5,
+    "raw_bytes": 883859980,
+    "stations": 25,
+    "bronze_rows": 202497,
+    "scanned_lines": 190233913
+  },
+  "notes": [
+    "Rows with value -9999 (missing) are dropped at ingest, never set to zero.",
+    "Descriptive climate statistics only - no causal attribution."
+  ]
+}

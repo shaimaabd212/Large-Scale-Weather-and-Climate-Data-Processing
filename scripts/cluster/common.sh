@@ -38,3 +38,18 @@ require_placeholders_filled() {
     die "config/cluster.env still has placeholder IPs. Put the real 'tailscale ip -4' values in, commit, and git pull on every node."
   fi
 }
+
+# Download an Apache release file. The CDN (current releases) is fast;
+# archive.apache.org (all releases) is heavily throttled, so it's only a fallback.
+#   fetch_apache spark/spark-4.3.0/spark-4.3.0-bin-hadoop3.tgz /opt/spark.tgz
+fetch_apache() {
+  local rel="$1" out="$2" base stall
+  for base in https://dlcdn.apache.org https://archive.apache.org/dist; do
+    log "Downloading $base/$rel"
+    # CDN: give up if stuck below 50 KB/s for 30 s; archive: always slow, so no limit
+    stall=(); [[ "$base" == *dlcdn* ]] && stall=(--speed-limit 51200 --speed-time 30)
+    if sudo curl -fL --connect-timeout 20 --retry 3 "${stall[@]}" -o "$out" "$base/$rel"; then return 0; fi
+    warn "Download from $base failed; trying the next mirror"
+  done
+  die "Could not download $rel"
+}
