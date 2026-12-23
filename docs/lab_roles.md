@@ -10,9 +10,9 @@
 
 | | A | B | C |
 |---|---|---|---|
-| OS / kernel | Ubuntu 24.04.3 LTS · Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 | _B: paste `uname -srm`_ | |
-| JAVA_HOME | /usr/lib/jvm/java-17-openjdk-amd64 | _B_ | |
-| Python | 3.12.3 | _B: `python3 --version`_ | |
+| OS / kernel | Ubuntu 24.04.3 LTS · Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 | Linux 6.8.0-1073-azure x86_64 | |
+| JAVA_HOME | /usr/lib/jvm/java-17-openjdk-amd64 |/usr/lib/jvm/java-17-openjdk-amd64 | |
+| Python | 3.12.3 | Python 3.12.3 | |
 | venv path | /opt/bd05/.venv | /opt/bd05/.venv (via link) | |
 | pyspark | 4.3.0 | 4.3.0 | |
 | Spark binary (`spark-submit --version`) | _A: after install_spark.sh_ | 4.3.0 | |
