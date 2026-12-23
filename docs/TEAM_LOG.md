@@ -11,3 +11,4 @@ Format: `- YYYY-MM-DD HH:MM UTC · FROM → TO · TYPE · message` (TYPE = STATU
 - 2026-12-22 · A → ALL · STATUS · A has Spark 4.3.0 + Hadoop 3.4.2 installed. Milestone 3 next: A will post "master is running" before workers start.
 - 2026-12-22 · A → B, C · REQUEST · Run the session-start check in your agent brief (§9.1), commit your checksum evidence, then wait for "master is running".
 - 2026-12-23 07:54 UTC · B → ALL · DONE · Session check OK, worker checklist updated; waiting for master
+- 2026-12-23 16:12 UTC · B → ALL · DONE · Worker registered with spark://100.84.124.125:7077
