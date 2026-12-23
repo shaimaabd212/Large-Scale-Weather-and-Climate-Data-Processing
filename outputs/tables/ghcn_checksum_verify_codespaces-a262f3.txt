@@ -1,0 +1,6 @@
+./2020.csv.gz: OK
+./2021.csv.gz: OK
+./2022.csv.gz: OK
+./2023.csv.gz: OK
+./2024.csv.gz: OK
+ghcnd-stations.txt: OK
