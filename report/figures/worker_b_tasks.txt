@@ -1,0 +1,40 @@
+26/12/23 16:11:57 INFO Executor: Running task 0.0 in stage 1.0 (TID 1)
+26/12/23 16:11:57 INFO Executor: Running task 2.0 in stage 1.0 (TID 3)
+26/12/23 16:12:07 INFO Executor: Finished task 2.0 in stage 1.0 (TID 3). 2230 bytes result sent to driver
+26/12/23 16:12:07 INFO Executor: Finished task 0.0 in stage 1.0 (TID 1). 2187 bytes result sent to driver
+26/12/23 16:12:08 INFO Executor: Running task 0.0 in stage 3.0 (TID 4)
+26/12/23 16:12:24 INFO Executor: Finished task 0.0 in stage 3.0 (TID 4). 3938 bytes result sent to driver
+26/12/23 16:12:28 INFO Executor: Running task 1.0 in stage 4.0 (TID 6)
+26/12/23 16:12:57 INFO Executor: Finished task 1.0 in stage 4.0 (TID 6). 2235 bytes result sent to driver
+26/12/23 16:12:59 INFO Executor: Running task 0.0 in stage 6.0 (TID 8)
+26/12/23 16:13:01 INFO Executor: Finished task 0.0 in stage 6.0 (TID 8). 3895 bytes result sent to driver
+26/12/23 16:13:03 INFO Executor: Running task 0.0 in stage 7.0 (TID 9)
+26/12/23 16:13:04 INFO Executor: Running task 2.0 in stage 7.0 (TID 11)
+26/12/23 16:13:13 INFO Executor: Finished task 2.0 in stage 7.0 (TID 11). 2235 bytes result sent to driver
+26/12/23 16:13:14 INFO Executor: Finished task 0.0 in stage 7.0 (TID 9). 2235 bytes result sent to driver
+26/12/23 16:14:45 INFO Executor: Running task 0.0 in stage 10.0 (TID 13)
+26/12/23 16:14:50 INFO Executor: Running task 2.0 in stage 10.0 (TID 15)
+26/12/23 16:15:31 INFO Executor: Finished task 2.0 in stage 10.0 (TID 15). 2192 bytes result sent to driver
+26/12/23 16:15:33 INFO Executor: Finished task 0.0 in stage 10.0 (TID 13). 2235 bytes result sent to driver
+26/12/23 16:15:44 INFO Executor: Running task 0.0 in stage 12.0 (TID 16)
+26/12/23 16:15:52 INFO Executor: Finished task 0.0 in stage 12.0 (TID 16). 3895 bytes result sent to driver
+26/12/23 16:16:21 INFO Executor: Running task 1.0 in stage 13.0 (TID 18)
+26/12/23 16:17:39 INFO Executor: Finished task 1.0 in stage 13.0 (TID 18). 2278 bytes result sent to driver
+26/12/23 16:17:55 INFO Executor: Running task 0.0 in stage 16.0 (TID 21)
+26/12/23 16:17:57 INFO Executor: Running task 2.0 in stage 16.0 (TID 23)
+26/12/23 16:19:21 INFO Executor: Finished task 2.0 in stage 16.0 (TID 23). 3082 bytes result sent to driver
+26/12/23 16:19:23 INFO Executor: Finished task 0.0 in stage 16.0 (TID 21). 3039 bytes result sent to driver
+26/12/23 16:19:27 INFO Executor: Running task 1.0 in stage 17.0 (TID 24)
+26/12/23 16:19:48 INFO Executor: Finished task 1.0 in stage 17.0 (TID 24). 2996 bytes result sent to driver
+26/12/23 16:19:55 INFO Executor: Running task 0.0 in stage 19.0 (TID 27)
+26/12/23 16:19:57 INFO Executor: Running task 2.0 in stage 19.0 (TID 29)
+26/12/23 16:20:07 INFO Executor: Finished task 2.0 in stage 19.0 (TID 29). 2769 bytes result sent to driver
+26/12/23 16:20:08 INFO Executor: Finished task 0.0 in stage 19.0 (TID 27). 2812 bytes result sent to driver
+26/12/23 16:20:17 INFO Executor: Running task 1.0 in stage 21.0 (TID 31)
+26/12/23 16:20:33 INFO Executor: Finished task 1.0 in stage 21.0 (TID 31). 5521 bytes result sent to driver
+26/12/23 16:20:39 INFO Executor: Running task 0.0 in stage 24.0 (TID 32)
+26/12/23 16:25:32 INFO Executor: Running task 0.2 in stage 24.0 (TID 34)
+26/12/23 16:25:56 INFO Executor: Running task 0.0 in stage 22.0 (TID 35)
+26/12/23 16:25:58 INFO Executor: Running task 2.0 in stage 22.0 (TID 37)
+26/12/23 16:31:28 INFO Executor: Running task 0.0 in stage 1.0 (TID 1)
+26/12/23 16:31:31 INFO Executor: Running task 2.0 in stage 1.0 (TID 3)
