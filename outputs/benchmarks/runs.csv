@@ -1,0 +1,4 @@
+generated_utc,spark_master,worker_executors,tasks_on_workers,shuffle_partitions,bronze_rows,spark_clean_to_silver,spark_gold_aggregates,spark_partition_benchmark,total_wall
+2026-12-26T11:51:09.082749+00:00,spark://100.84.124.125:7077,2,116,4,202497,130.084,54.057,37.187,292.09
+2026-12-26T11:59:59.598483+00:00,local[2],0,0,4,202497,17.241,4.85,1.873,55.839
+2026-12-26T12:03:50.602023+00:00,spark://100.84.124.125:7077,3,118,4,202497,126.738,144.336,37.925,375.23

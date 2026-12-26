@@ -1,0 +1,192 @@
+{
+  "generated_utc": "2026-12-26T11:59:59.598483+00:00",
+  "execution_mode": "PySpark local \u2014 not a multi-node cluster",
+  "spark_master": "local[2]",
+  "lake_root": "/opt/bdcache/bd05/workdir",
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "stations": [
+    "USW00094847",
+    "USW00014853",
+    "USW00014839",
+    "USW00014739",
+    "USW00023174",
+    "USW00012839",
+    "USW00024233",
+    "USW00013904",
+    "USW00013722",
+    "USW00024033",
+    "USW00012960",
+    "USW00013874",
+    "USW00014922",
+    "USW00093037",
+    "USW00021504",
+    "USW00013881",
+    "USW00023050",
+    "USW00024131",
+    "USW00003928",
+    "USW00014735",
+    "USW00093805",
+    "USW00003145",
+    "USW00014926",
+    "USW00013897",
+    "USW00003728"
+  ],
+  "manifest_totals": {
+    "year_files": 5,
+    "raw_bytes": 883859980,
+    "stations": 25,
+    "bronze_rows": 202497,
+    "scanned_lines": 190233913
+  },
+  "status": "ok",
+  "bronze_spark_path": "/opt/bdcache/bd05/workdir/bronze/observations",
+  "accounting": {
+    "bronze_rows": 202497,
+    "accepted_rows": 202490,
+    "rejected_rows": 7,
+    "rejected_qflag": 7,
+    "rejected_implausible": 0,
+    "balanced": true,
+    "note": "Missing observations are absent rows, never coerced to zero."
+  },
+  "gold_paths": {
+    "agg_monthly": "/opt/bdcache/bd05/workdir/gold/agg_monthly",
+    "agg_annual": "/opt/bdcache/bd05/workdir/gold/agg_annual",
+    "agg_station": "/opt/bdcache/bd05/workdir/gold/agg_station",
+    "agg_seasonal": "/opt/bdcache/bd05/workdir/gold/agg_seasonal"
+  },
+  "climate_kpis": {
+    "overall": {
+      "daily_rows": 45638,
+      "stations": 25,
+      "date_min": "2020-01-01",
+      "date_max": "2024-12-31",
+      "tmax_mean_c": 21.28,
+      "tmin_mean_c": 10.248,
+      "tmax_max_c": 48.9,
+      "tmin_min_c": -33.2,
+      "prcp_sum_mm": 121316.8,
+      "prcp_mean_daily_mm": 2.661
+    },
+    "by_year": [
+      {
+        "year": 2020,
+        "days": 9150,
+        "tmax_mean_c": 21.204,
+        "tmin_mean_c": 10.233,
+        "prcp_sum_mm": 26054.9
+      },
+      {
+        "year": 2021,
+        "days": 9122,
+        "tmax_mean_c": 21.158,
+        "tmin_mean_c": 10.149,
+        "prcp_sum_mm": 24537.3
+      },
+      {
+        "year": 2022,
+        "days": 9124,
+        "tmax_mean_c": 20.982,
+        "tmin_mean_c": 9.64,
+        "prcp_sum_mm": 22002.1
+      },
+      {
+        "year": 2023,
+        "days": 9124,
+        "tmax_mean_c": 21.382,
+        "tmin_mean_c": 10.468,
+        "prcp_sum_mm": 24494.6
+      },
+      {
+        "year": 2024,
+        "days": 9118,
+        "tmax_mean_c": 21.675,
+        "tmin_mean_c": 10.751,
+        "prcp_sum_mm": 24227.9
+      }
+    ],
+    "disclaimer": "Descriptive KPIs only \u2014 not causal climate attribution."
+  },
+  "benchmark": {
+    "count_speedup_full_vs_year_partition": 1.531,
+    "timings": [
+      {
+        "label": "count_full_silver",
+        "seconds": 0.3001
+      },
+      {
+        "label": "count_year_eq_2022",
+        "seconds": 0.196
+      },
+      {
+        "label": "agg_monthly_full",
+        "seconds": 0.5636
+      },
+      {
+        "label": "agg_monthly_year_2022",
+        "seconds": 0.2446
+      }
+    ]
+  },
+  "baseline_parity": {
+    "generated_utc": "2026-12-26T12:00:32.984338+00:00",
+    "sample_rows_raw": 100000,
+    "sample_rows_cleaned": 99998,
+    "parity_vs_pandas": {
+      "parity": true,
+      "n_compared": 1499,
+      "within_tol": 1499,
+      "tol_c": 0.05,
+      "max_abs_diff_c": 0.001,
+      "mean_abs_diff_c": 1.3e-05
+    },
+    "parity_vs_duckdb": {
+      "parity": true,
+      "n_compared": 1499,
+      "within_tol": 1499,
+      "tol_c": 0.05,
+      "max_abs_diff_c": 0.001,
+      "mean_abs_diff_c": 6e-06
+    },
+    "note": "DuckDB/pandas baseline on bounded bronze sample for educational parity; full multi-year ETL ran on Spark master local[2]. Descriptive climate only."
+  },
+  "cluster": {
+    "master": "local[2]",
+    "app_id": "local-1798286395821",
+    "spark_version": "4.3.0",
+    "default_parallelism": 2,
+    "ui": null,
+    "executors": []
+  },
+  "stage_seconds": {
+    "ingest_bronze_python": 3.193,
+    "spark_session_start": 7.781,
+    "stage_bronze_to_lake": 0.0,
+    "spark_clean_to_silver": 17.241,
+    "spark_gold_aggregates": 4.85,
+    "spark_sql_kpis": 1.525,
+    "spark_partition_benchmark": 1.873,
+    "total_wall": 55.839
+  },
+  "pointer": {
+    "bronze": "/opt/bdcache/bd05/workdir/bronze/observations",
+    "silver_daily": "/opt/bdcache/bd05/workdir/silver/daily",
+    "rejected": "/opt/bdcache/bd05/workdir/silver/rejected",
+    "gold": {
+      "agg_monthly": "/opt/bdcache/bd05/workdir/gold/agg_monthly",
+      "agg_annual": "/opt/bdcache/bd05/workdir/gold/agg_annual",
+      "agg_station": "/opt/bdcache/bd05/workdir/gold/agg_station",
+      "agg_seasonal": "/opt/bdcache/bd05/workdir/gold/agg_seasonal"
+    },
+    "workdir": "/opt/bdcache/bd05/workdir",
+    "lake_root": "/opt/bdcache/bd05/workdir",
+    "note": "Heavy Parquet lives in the lake (local workdir or HDFS), not in git."
+  },
+  "disclaimer": "Descriptive climate summaries only. No causal attribution."
+}

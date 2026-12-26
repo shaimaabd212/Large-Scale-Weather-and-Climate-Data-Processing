@@ -46,12 +46,16 @@
     "path": "/opt/bdcache/bd05/workdir/bronze/observations"
   },
   "silver_daily": {
-    "ok": null,
-    "note": "Silver not built yet (optional for validate)"
+    "path": "/opt/bdcache/bd05/workdir/silver/daily",
+    "ok": true,
+    "files": 125,
+    "rows": 45638
   },
   "climate_kpis": {
-    "ok": null,
-    "note": "KPIs not generated yet"
+    "ok": true,
+    "daily_rows": 45638,
+    "stations": 25,
+    "tmax_mean_c": 21.28
   },
   "issues": []
 }

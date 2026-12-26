@@ -1,0 +1,35 @@
+{
+  "master": "spark://100.84.124.125:7077",
+  "app_id": "app-20261226135105-0001",
+  "spark_version": "4.3.0",
+  "default_parallelism": 4,
+  "ui": "http://100.84.124.125:4040",
+  "executors": [
+    {
+      "id": "0",
+      "host_port": "100.98.219.87:35547",
+      "cores": 2,
+      "completed_tasks": 49,
+      "failed_tasks": 0,
+      "active": true
+    },
+    {
+      "id": "1",
+      "host_port": "100.90.232.105:34349",
+      "cores": 2,
+      "completed_tasks": 67,
+      "failed_tasks": 0,
+      "active": true
+    },
+    {
+      "id": "driver",
+      "host_port": "100.84.124.125:39625",
+      "cores": 0,
+      "completed_tasks": 0,
+      "failed_tasks": 0,
+      "active": true
+    }
+  ],
+  "worker_executors": 2,
+  "tasks_on_workers": 116
+}

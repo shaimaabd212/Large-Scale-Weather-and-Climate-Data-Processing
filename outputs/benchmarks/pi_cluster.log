@@ -1,0 +1,107 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/26 13:48:26 WARN Utils: Your hostname, LAPTOP-PB6I887M, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/12/26 13:48:26 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+/opt/spark/python/lib/pyspark.zip/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/26 13:48:32 INFO SparkContext: Running Spark version 4.3.0
+26/12/26 13:48:32 INFO SparkContext: OS info Linux, 6.6.87.2-microsoft-standard-WSL2, amd64
+26/12/26 13:48:32 INFO SparkContext: Java version 17.0.21.1+2-1-24.04.1-Ubuntu
+26/12/26 13:48:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/26 13:48:32 INFO ResourceUtils: ==============================================================
+26/12/26 13:48:32 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/26 13:48:32 INFO ResourceUtils: ==============================================================
+26/12/26 13:48:32 INFO SparkContext: Submitted application: PythonPi
+26/12/26 13:48:32 INFO SecurityManager: Changing view acls to: shaima
+26/12/26 13:48:32 INFO SecurityManager: Changing modify acls to: shaima
+26/12/26 13:48:32 INFO SecurityManager: Changing view acls groups to: shaima
+26/12/26 13:48:32 INFO SecurityManager: Changing modify acls groups to: shaima
+26/12/26 13:48:32 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: shaima groups with view permissions: EMPTY; users with modify permissions: shaima; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/26 13:48:32 INFO Utils: Successfully started service 'sparkDriver' on port 44315.
+26/12/26 13:48:32 INFO SparkEnv: Registering MapOutputTracker
+26/12/26 13:48:32 INFO SparkEnv: Registering BlockManagerMaster
+26/12/26 13:48:32 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/26 13:48:32 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/26 13:48:32 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/26 13:48:32 INFO DiskBlockManager: Created local directory at /opt/bdcache/spark-local/blockmgr-cce3d890-8528-4700-af5c-03689cb09b2d
+26/12/26 13:48:32 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/26 13:48:33 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/26 13:48:33 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/26 13:48:33 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/26 13:48:33 INFO ResourceProfile: Limiting resource is cpu
+26/12/26 13:48:33 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/26 13:48:33 INFO SecurityManager: Changing view acls to: shaima
+26/12/26 13:48:33 INFO SecurityManager: Changing modify acls to: shaima
+26/12/26 13:48:33 INFO SecurityManager: Changing view acls groups to: shaima
+26/12/26 13:48:33 INFO SecurityManager: Changing modify acls groups to: shaima
+26/12/26 13:48:33 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: shaima groups with view permissions: EMPTY; users with modify permissions: shaima; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/26 13:48:33 INFO StreamingShuffleManager: Using StreamingShuffleManager
+26/12/26 13:48:33 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://100.84.124.125:7077...
+26/12/26 13:48:33 INFO TransportClientFactory: Successfully created connection to /100.84.124.125:7077 after 21 ms (0 ms spent in bootstraps)
+26/12/26 13:48:33 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261226134833-0000
+26/12/26 13:48:33 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40835.
+26/12/26 13:48:33 INFO NettyBlockTransferService: Server created on 100.84.124.125 0.0.0.0:40835
+26/12/26 13:48:33 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/26 13:48:33 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 100.84.124.125, 40835, None)
+26/12/26 13:48:33 INFO BlockManagerMasterEndpoint: Registering block manager 100.84.124.125:40835 with 434.4 MiB RAM, BlockManagerId(driver, 100.84.124.125, 40835, None)
+26/12/26 13:48:33 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 100.84.124.125, 40835, None)
+26/12/26 13:48:33 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 100.84.124.125, 40835, None)
+26/12/26 13:48:34 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/26 13:48:37 INFO SparkContext: Starting job: reduce at /opt/spark-4.3.0-bin-hadoop3/examples/src/main/python/pi.py:42
+26/12/26 13:48:37 INFO DAGScheduler: Got job 0 (reduce at /opt/spark-4.3.0-bin-hadoop3/examples/src/main/python/pi.py:42) with 10 output partitions
+26/12/26 13:48:37 INFO DAGScheduler: Final stage: ResultStage 0 (reduce at /opt/spark-4.3.0-bin-hadoop3/examples/src/main/python/pi.py:42)
+26/12/26 13:48:37 INFO DAGScheduler: Parents of final stage: List()
+26/12/26 13:48:37 INFO DAGScheduler: Missing parents: List()
+26/12/26 13:48:37 INFO DAGScheduler: Missing parents found for ResultStage 0: List()
+26/12/26 13:48:37 INFO DAGScheduler: Submitting ResultStage 0 (PythonRDD[1] at reduce at /opt/spark-4.3.0-bin-hadoop3/examples/src/main/python/pi.py:42), which has no missing parents
+26/12/26 13:48:37 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/26 13:48:37 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 12.8 KiB, free 434.4 MiB)
+26/12/26 13:48:37 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 9.3 KiB, free 434.4 MiB)
+26/12/26 13:48:37 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:2796
+26/12/26 13:48:37 INFO DAGScheduler: Submitting 10 missing tasks from ResultStage 0 (PythonRDD[1] at reduce at /opt/spark-4.3.0-bin-hadoop3/examples/src/main/python/pi.py:42) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9))
+26/12/26 13:48:37 INFO TaskSchedulerImpl: Adding task set 0.0 with 10 tasks resource profile 0
+26/12/26 13:48:48 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261226134833-0000/0 on worker-20261226114845-100.90.232.105-45213 (100.90.232.105:45213) with 2 core(s)
+26/12/26 13:48:48 INFO StandaloneSchedulerBackend: Granted executor ID app-20261226134833-0000/0 on hostPort 100.90.232.105:45213 with 2 core(s), 1024.0 MiB RAM
+26/12/26 13:48:49 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261226134833-0000/0 is now RUNNING
+26/12/26 13:48:52 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/26 13:48:51 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (100.90.232.105:38656) with ID 0, ResourceProfileId 0
+26/12/26 13:48:52 INFO BlockManagerMasterEndpoint: Registering block manager 100.90.232.105:40395 with 434.4 MiB RAM, BlockManagerId(0, 100.90.232.105, 40395, None)
+26/12/26 13:48:52 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (100.90.232.105,executor 0, partition 0, PROCESS_LOCAL, 9679 bytes) 
+26/12/26 13:48:52 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (100.90.232.105,executor 0, partition 1, PROCESS_LOCAL, 9679 bytes) 
+26/12/26 13:48:55 INFO TaskSetManager: Starting task 2.0 in stage 0.0 (TID 2) (100.90.232.105,executor 0, partition 2, PROCESS_LOCAL, 9679 bytes) 
+26/12/26 13:48:55 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 3485 ms on 100.90.232.105 (executor 0) (1/10)
+26/12/26 13:48:55 INFO PythonAccumulatorV2: Connected to AccumulatorServer at host: 127.0.0.1 port: 40843
+26/12/26 13:48:55 INFO TaskSetManager: Starting task 3.0 in stage 0.0 (TID 3) (100.90.232.105,executor 0, partition 3, PROCESS_LOCAL, 9679 bytes) 
+26/12/26 13:48:55 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 3507 ms on 100.90.232.105 (executor 0) (2/10)
+26/12/26 13:48:56 INFO TaskSetManager: Starting task 4.0 in stage 0.0 (TID 4) (100.90.232.105,executor 0, partition 4, PROCESS_LOCAL, 9679 bytes) 
+26/12/26 13:48:56 INFO TaskSetManager: Finished task 2.0 in stage 0.0 (TID 2) in 300 ms on 100.90.232.105 (executor 0) (3/10)
+26/12/26 13:48:56 INFO TaskSetManager: Starting task 5.0 in stage 0.0 (TID 5) (100.90.232.105,executor 0, partition 5, PROCESS_LOCAL, 9679 bytes) 
+26/12/26 13:48:56 INFO TaskSetManager: Finished task 3.0 in stage 0.0 (TID 3) in 375 ms on 100.90.232.105 (executor 0) (4/10)
+26/12/26 13:48:56 INFO TaskSetManager: Starting task 6.0 in stage 0.0 (TID 6) (100.90.232.105,executor 0, partition 6, PROCESS_LOCAL, 9679 bytes) 
+26/12/26 13:48:56 INFO TaskSetManager: Finished task 4.0 in stage 0.0 (TID 4) in 203 ms on 100.90.232.105 (executor 0) (5/10)
+26/12/26 13:48:56 INFO TaskSetManager: Starting task 7.0 in stage 0.0 (TID 7) (100.90.232.105,executor 0, partition 7, PROCESS_LOCAL, 9679 bytes) 
+26/12/26 13:48:56 INFO TaskSetManager: Finished task 5.0 in stage 0.0 (TID 5) in 208 ms on 100.90.232.105 (executor 0) (6/10)
+26/12/26 13:48:56 INFO TaskSetManager: Starting task 8.0 in stage 0.0 (TID 8) (100.90.232.105,executor 0, partition 8, PROCESS_LOCAL, 9679 bytes) 
+26/12/26 13:48:56 INFO TaskSetManager: Finished task 6.0 in stage 0.0 (TID 6) in 235 ms on 100.90.232.105 (executor 0) (7/10)
+26/12/26 13:48:56 INFO TaskSetManager: Starting task 9.0 in stage 0.0 (TID 9) (100.90.232.105,executor 0, partition 9, PROCESS_LOCAL, 9679 bytes) 
+26/12/26 13:48:56 INFO TaskSetManager: Finished task 7.0 in stage 0.0 (TID 7) in 212 ms on 100.90.232.105 (executor 0) (8/10)
+26/12/26 13:48:56 INFO TaskSetManager: Finished task 8.0 in stage 0.0 (TID 8) in 188 ms on 100.90.232.105 (executor 0) (9/10)
+26/12/26 13:48:56 INFO TaskSetManager: Finished task 9.0 in stage 0.0 (TID 9) in 170 ms on 100.90.232.105 (executor 0) (10/10)
+26/12/26 13:48:56 INFO DAGScheduler: ResultStage 0 (reduce at /opt/spark-4.3.0-bin-hadoop3/examples/src/main/python/pi.py:42) finished in 19579 ms
+26/12/26 13:48:56 INFO TaskSchedulerImpl: Removed TaskSet 0.0 whose tasks have all completed, from pool 
+26/12/26 13:48:56 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/26 13:48:56 INFO TaskSchedulerImpl: Canceling stage 0
+26/12/26 13:48:56 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+26/12/26 13:48:56 INFO DAGScheduler: Job 0 finished: reduce at /opt/spark-4.3.0-bin-hadoop3/examples/src/main/python/pi.py:42, took 21311.229207 ms
+Pi is roughly 3.149480
+26/12/26 13:48:56 INFO SparkContext: SparkContext is stopping with exitCode 0 from stop at NativeMethodAccessorImpl.java:0.
+26/12/26 13:48:56 INFO SparkUI: Stopped Spark web UI at http://100.84.124.125:4040
+26/12/26 13:48:56 INFO StandaloneSchedulerBackend: Shutting down all executors
+26/12/26 13:48:56 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+26/12/26 13:48:56 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/26 13:48:56 INFO StreamingShuffleOutputTrackerMasterEndpoint: StreamingShuffleOutputTrackerMasterEndpoint stopped!
+26/12/26 13:48:56 INFO MemoryStore: MemoryStore cleared
+26/12/26 13:48:56 INFO BlockManager: BlockManager stopped
+26/12/26 13:48:56 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/26 13:48:56 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/26 13:48:56 INFO SparkContext: Successfully stopped SparkContext (Uptime: 24619 ms)

@@ -186,6 +186,17 @@ def build_spark(cfg: dict[str, Any]):
         .config("spark.driver.maxResultSize", "2g")
     )
     if cluster_lab:
+        # Our nodes talk through Tailscale relays (~110-130 ms, occasional blips).
+        # Default 120s network / 10s heartbeat dropped both executors after a short
+        # outage; be more patient so a blip doesn't kill the run.
+        builder = (
+            builder.config("spark.network.timeout", "300s")
+            .config("spark.executor.heartbeatInterval", "30s")
+            .config("spark.task.maxFailures", "8")
+            # One HDFS copy per block: replication 2 doubles B<->C traffic through
+            # the throttled relay. Fine for a lab lake (raw data is re-downloadable).
+            .config("spark.hadoop.dfs.replication", "1")
+        )
         driver_host = os.environ.get("BD05_DRIVER_HOST", "").strip()
         if driver_host:
             builder = builder.config("spark.driver.host", driver_host)

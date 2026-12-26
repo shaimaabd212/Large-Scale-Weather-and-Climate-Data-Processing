@@ -1,0 +1,8 @@
+{
+  "master": "local[2]",
+  "app_id": "local-1798286395821",
+  "spark_version": "4.3.0",
+  "default_parallelism": 2,
+  "ui": null,
+  "executors": []
+}

@@ -1,0 +1,52 @@
+{
+  "overall": {
+    "daily_rows": 45638,
+    "stations": 25,
+    "date_min": "2020-01-01",
+    "date_max": "2024-12-31",
+    "tmax_mean_c": 21.28,
+    "tmin_mean_c": 10.248,
+    "tmax_max_c": 48.9,
+    "tmin_min_c": -33.2,
+    "prcp_sum_mm": 121316.8,
+    "prcp_mean_daily_mm": 2.661
+  },
+  "by_year": [
+    {
+      "year": 2020,
+      "days": 9150,
+      "tmax_mean_c": 21.204,
+      "tmin_mean_c": 10.233,
+      "prcp_sum_mm": 26054.9
+    },
+    {
+      "year": 2021,
+      "days": 9122,
+      "tmax_mean_c": 21.158,
+      "tmin_mean_c": 10.149,
+      "prcp_sum_mm": 24537.3
+    },
+    {
+      "year": 2022,
+      "days": 9124,
+      "tmax_mean_c": 20.982,
+      "tmin_mean_c": 9.64,
+      "prcp_sum_mm": 22002.1
+    },
+    {
+      "year": 2023,
+      "days": 9124,
+      "tmax_mean_c": 21.382,
+      "tmin_mean_c": 10.468,
+      "prcp_sum_mm": 24494.6
+    },
+    {
+      "year": 2024,
+      "days": 9118,
+      "tmax_mean_c": 21.675,
+      "tmin_mean_c": 10.751,
+      "prcp_sum_mm": 24227.9
+    }
+  ],
+  "disclaimer": "Descriptive KPIs only \u2014 not causal climate attribution."
+}

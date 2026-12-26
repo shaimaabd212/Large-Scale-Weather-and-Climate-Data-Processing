@@ -1,0 +1,22 @@
+{
+  "generated_utc": "2026-12-26T12:09:24.575425+00:00",
+  "sample_rows_raw": 100000,
+  "sample_rows_cleaned": 99998,
+  "parity_vs_pandas": {
+    "parity": true,
+    "n_compared": 1499,
+    "within_tol": 1499,
+    "tol_c": 0.05,
+    "max_abs_diff_c": 0.001,
+    "mean_abs_diff_c": 1.3e-05
+  },
+  "parity_vs_duckdb": {
+    "parity": true,
+    "n_compared": 1499,
+    "within_tol": 1499,
+    "tol_c": 0.05,
+    "max_abs_diff_c": 0.001,
+    "mean_abs_diff_c": 6e-06
+  },
+  "note": "DuckDB/pandas baseline on bounded bronze sample for educational parity; full multi-year ETL ran on Spark master spark://100.84.124.125:7077. Descriptive climate only."
+}

@@ -1,0 +1,14 @@
+{
+  "bronze": "/opt/bdcache/bd05/workdir/bronze/observations",
+  "silver_daily": "hdfs://100.84.124.125:9000/bd05/silver/daily",
+  "rejected": "hdfs://100.84.124.125:9000/bd05/silver/rejected",
+  "gold": {
+    "agg_monthly": "hdfs://100.84.124.125:9000/bd05/gold/agg_monthly",
+    "agg_annual": "hdfs://100.84.124.125:9000/bd05/gold/agg_annual",
+    "agg_station": "hdfs://100.84.124.125:9000/bd05/gold/agg_station",
+    "agg_seasonal": "hdfs://100.84.124.125:9000/bd05/gold/agg_seasonal"
+  },
+  "workdir": "/opt/bdcache/bd05/workdir",
+  "lake_root": "hdfs://100.84.124.125:9000/bd05",
+  "note": "Heavy Parquet lives in the lake (local workdir or HDFS), not in git."
+}

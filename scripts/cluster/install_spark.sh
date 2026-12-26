@@ -33,6 +33,8 @@ export SPARK_MASTER_WEBUI_PORT=$SPARK_MASTER_WEBUI_PORT
 export SPARK_WORKER_CORES=$WORKER_CORES
 export SPARK_WORKER_MEMORY=$WORKER_MEMORY
 export SPARK_DAEMON_MEMORY=$SPARK_DAEMON_MEMORY
+# Master waits 180 s (default 60 s) before declaring a worker lost: relay blips
+export SPARK_MASTER_OPTS="-Dspark.worker.timeout=180"
 export SPARK_LOCAL_DIRS=$BDCACHE/spark-local
 export SPARK_WORKER_DIR=$BDCACHE/spark-work
 # Executors run the SAME venv python as the driver (identical path on A/B/C)

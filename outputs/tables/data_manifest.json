@@ -1,6 +1,6 @@
 {
   "project": "BD05",
-  "generated_utc": "2026-12-21T13:45:53.143076+00:00",
+  "generated_utc": "2026-12-26T12:03:44.469003+00:00",
   "source": "NOAA NCEI GHCN-Daily by_year extracts (public domain)",
   "year_files": [
     {
@@ -10,7 +10,7 @@
       "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/2020.csv.gz",
       "bytes": 173924662,
       "sha256": "bac1d6ba080ed666e69fce6266f56a9c0c90252514d391c57776fa935b88d333",
-      "accessed_utc": "2026-12-21T13:23:16.332901+00:00"
+      "accessed_utc": "2026-12-26T12:03:41.559986+00:00"
     },
     {
       "year": 2021,
@@ -19,7 +19,7 @@
       "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/2021.csv.gz",
       "bytes": 176931875,
       "sha256": "1cc515e41c24fa50e965eb5028b15956d23f9f0fa25c3a1f18507700bee88d55",
-      "accessed_utc": "2026-12-21T13:26:59.146235+00:00"
+      "accessed_utc": "2026-12-26T12:03:42.235737+00:00"
     },
     {
       "year": 2022,
@@ -28,7 +28,7 @@
       "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/2022.csv.gz",
       "bytes": 177274980,
       "sha256": "4794ed980ce156d93f0fc86195bef1a370e562ab7db92154db1719eb7a5fdf85",
-      "accessed_utc": "2026-12-21T13:36:00.021406+00:00"
+      "accessed_utc": "2026-12-26T12:03:42.900547+00:00"
     },
     {
       "year": 2023,
@@ -37,7 +37,7 @@
       "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/2023.csv.gz",
       "bytes": 177641623,
       "sha256": "ec177e3947a33bbbbb8e8d165e13de0a3cf339f5231a748c185000b552975b04",
-      "accessed_utc": "2026-12-21T13:39:39.867383+00:00"
+      "accessed_utc": "2026-12-26T12:03:43.604643+00:00"
     },
     {
       "year": 2024,
@@ -46,7 +46,7 @@
       "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/2024.csv.gz",
       "bytes": 178086840,
       "sha256": "09277ff2993b6964906dc87c2a549b9a148fc0e6651c94c1cdf9f41826b9ba89",
-      "accessed_utc": "2026-12-21T13:43:38.785433+00:00"
+      "accessed_utc": "2026-12-26T12:03:44.331126+00:00"
     }
   ],
   "stations_inventory": {
@@ -56,7 +56,7 @@
     "bytes": 11441526,
     "approx_rows": 133041,
     "sha256": "c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056",
-    "accessed_utc": "2026-12-21T13:43:52.975292+00:00"
+    "accessed_utc": "2026-12-26T12:03:44.414951+00:00"
   },
   "stations_found": [
     {
@@ -280,7 +280,7 @@
       "TMAX",
       "TMIN"
     ],
-    "reused": false
+    "reused": true
   },
   "totals": {
     "year_files": 5,
